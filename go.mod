@@ -2,7 +2,7 @@ module github.com/SynthLuvr/go-canon
 
 go 1.26.4
 
-toolchain go1.27.3
+toolchain go1.27.4
 
 tool (
 	github.com/go-task/task/v3/cmd/task

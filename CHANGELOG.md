@@ -4,11 +4,13 @@ All notable changes to go-canon are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); releases are
 annotated tags whose message carries the release notes.
 
-## [Unreleased](https://github.com/SynthLuvr/go-canon/compare/v0.4.1...HEAD)
+## [Unreleased](https://github.com/SynthLuvr/go-canon/compare/v0.4.2...HEAD)
+
+## [0.4.2](https://github.com/SynthLuvr/go-canon/compare/v0.4.1...v0.4.2) - 2026-12-06
 
 ### Changed
 
-- Dependency refresh. Go toolchain 1.27.1 → 1.27.3 (`.go-version` and
+- Dependency refresh. Go toolchain 1.27.1 → 1.27.4 (`.go-version` and
   the `go.mod` toolchain line); tool directives golangci-lint v2.13.2 →
   v2.15.0, govulncheck v1.4.0 → v1.9.0, task v3.53.1 → v3.54.0, and the
   transitive module graph to current.
@@ -22,6 +24,12 @@ annotated tags whose message carries the release notes.
 - CI installs pandoc 3.12.1 instead of 3.11. Verified first that 3.12.1
   produces byte-identical `pandoc -t gfm` output for every tracked
   markdown file, so the markdown gate is unaffected.
+
+### Security
+
+- Standard library bumped to go1.27.4, which fixes GO-2026-6859 (HTTP/1
+  server crash from a `MaxBytesReader` header race in `net/http`);
+  govulncheck now scans clean, so the lint gate passes again.
 
 ## [0.4.1](https://github.com/SynthLuvr/go-canon/compare/v0.3.0...v0.4.1) - 2026-09-13
 
